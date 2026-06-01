@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { ChartNoAxesColumn, Link2, ShieldCheck } from "lucide-react";
+import Link from "next/link";
 
 const features = [
   {
@@ -37,10 +38,10 @@ export default function Home() {
         </p>
         <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
           <Button size="lg" asChild>
-            <a href="#features">Explore Features</a>
+            <Link href="#features">Explore Features</Link>
           </Button>
           <Button size="lg" variant="outline" asChild>
-            <a href="/sign-up">Create Free Account</a>
+            <Link href="/sign-up">Create Free Account</Link>
           </Button>
         </div>
       </section>
