@@ -1,65 +1,138 @@
-import Image from "next/image";
+import { SignInButton, SignUpButton } from "@clerk/nextjs";
+import { auth } from "@clerk/nextjs/server";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import {
+  BarChart3,
+  Check,
+  Clock3,
+  Link2,
+  ShieldCheck,
+  Sparkles,
+} from "lucide-react";
+import { redirect } from "next/navigation";
 
-export default function Home() {
+const features = [
+  {
+    title: "Instant Link Creation",
+    description:
+      "Generate compact, shareable URLs in seconds for campaigns, product drops, or day-to-day sharing.",
+    icon: Link2,
+  },
+  {
+    title: "Reliable Analytics",
+    description:
+      "Track click activity over time and understand what links perform best with clear dashboard metrics.",
+    icon: BarChart3,
+  },
+  {
+    title: "Secure Access",
+    description:
+      "Built on Clerk authentication so your workspace and links stay protected by trusted identity flows.",
+    icon: ShieldCheck,
+  },
+];
+
+const steps = [
+  "Create an account in one click using Clerk modal sign-up.",
+  "Create and manage your short links from the dashboard.",
+  "Monitor performance and optimize your most important URLs.",
+];
+
+export default async function Home() {
+  const { userId } = await auth();
+
+  if (userId) {
+    redirect("/dashboard");
+  }
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <main className="relative flex-1 overflow-hidden bg-background">
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-64 bg-[radial-gradient(circle_at_top,_hsl(var(--primary)/0.16),_transparent_70%)]" />
+
+      <section className="mx-auto flex w-full max-w-6xl flex-col gap-12 px-6 pb-14 pt-14 md:px-10 md:pb-18 md:pt-18">
+        <div className="mx-auto flex max-w-3xl flex-col items-center gap-6 text-center">
+          <Badge variant="secondary" className="gap-1.5">
+            <Sparkles className="size-3" />
+            Built for fast teams and creators
+          </Badge>
+
+          <h1 className="text-balance text-4xl font-semibold leading-tight tracking-tight text-foreground sm:text-5xl md:text-6xl">
+            Turn long, messy links into high-performing short URLs.
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+
+          <p className="max-w-2xl text-pretty text-base text-muted-foreground sm:text-lg">
+            Link Shortener helps you create memorable links, keep your sharing
+            workflow organized, and understand click performance from one simple
+            dashboard.
           </p>
+
+          <div className="flex w-full flex-col items-center justify-center gap-3 pt-3 sm:w-auto sm:flex-row">
+            <SignUpButton mode="modal">
+              <Button size="lg" className="w-full sm:w-auto">
+                Start Free
+              </Button>
+            </SignUpButton>
+            <SignInButton mode="modal">
+              <Button size="lg" variant="outline" className="w-full sm:w-auto">
+                Sign In
+              </Button>
+            </SignInButton>
+          </div>
+
+          <div className="flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1.5 text-xs text-muted-foreground">
+            <Clock3 className="size-3.5" />
+            Go from idea to short link in under a minute.
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <div className="grid gap-4 md:grid-cols-3">
+          {features.map((feature) => {
+            const Icon = feature.icon;
+
+            return (
+              <Card key={feature.title} className="h-full border border-border/60 bg-card/70">
+                <CardHeader>
+                  <div className="mb-1 inline-flex size-10 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+                    <Icon className="size-5" />
+                  </div>
+                  <CardTitle>{feature.title}</CardTitle>
+                  <CardDescription>{feature.description}</CardDescription>
+                </CardHeader>
+              </Card>
+            );
+          })}
         </div>
-      </main>
-    </div>
+
+        <Card className="border border-border/60 bg-card/80">
+          <CardHeader>
+            <CardTitle>How it works</CardTitle>
+            <CardDescription>
+              Launch in minutes with a clean workflow designed for speed.
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <ol className="grid gap-3 md:grid-cols-3">
+              {steps.map((step) => (
+                <li
+                  key={step}
+                  className="flex items-start gap-2 rounded-2xl border border-border/70 bg-background/50 p-3"
+                >
+                  <Check className="mt-0.5 size-4 shrink-0 text-primary" />
+                  <span className="text-sm text-muted-foreground">{step}</span>
+                </li>
+              ))}
+            </ol>
+          </CardContent>
+        </Card>
+      </section>
+    </main>
   );
 }
